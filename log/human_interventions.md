@@ -2007,3 +2007,10 @@ See about generating frames or video for it to animate against -- it seems to be
 - **Also done by the human, seen by the agent:** the repository made public and the video published on YouTube, with one sentence of the description moved up and three hashtags added.
 - **Done by the agent:** production log 271.
 - **Still open:** the Shorts.
+
+## 173. 2026-12-31 — What can be deleted here after the backup; the helper files made public; a replay test first
+
+- **Shown:** what takes the space (about 410 GB), what a later project could use, and the 103 files in `scratch/` that the published code or configs name and git didn't have.
+- **What** (verbatim): "Now that the video is uploaded and I've backed up this entire directory off this box, what can be safely deleted? I'd primarily like to preserve what future projects might need to reference from here"; "What are the helper files, and are they regenerable"; "Yes put the settings and scripts in the public repository, then run the replay test"
+- **Done by the agent:** production log 272 (the files) and 273 (the test).
+- **Still open:** the final list of what goes. Nothing is deleted yet.

@@ -1,0 +1,21 @@
+{
+ "S9.8": {
+  "loc": [
+   0.129115,
+   -2.399936,
+   1.1
+  ],
+  "target": [
+   0.082047,
+   -4.933223,
+   1.012612
+  ],
+  "lens": 96.2,
+  "hide": [
+   "follow4",
+   "lead2"
+  ],
+  "frame": 5600,
+  "_doc": "step 18: S9.8's installed camera re-aimed so the candidate's held hands sit where the installed pair did (pan +1.06 deg, tilt -2.33 deg); cam98.py BASE=scratch/m5_candidate/end18/clones_pin NEW=scratch/m5_candidate/end18/C_clonesP3d8_s5; no focus of its own (aim2: the shot keeps its installed focus rule, which follows the clone floor rig clone_follow3_rig; the named hands focused the hidden original rig, 37 cm behind the hands)"
+ }
+}

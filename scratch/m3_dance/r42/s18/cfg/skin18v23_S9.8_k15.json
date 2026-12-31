@@ -1,0 +1,45 @@
+{
+ "S9.8": {
+  "pairs": [
+   [
+    "lead1",
+    "Left",
+    "follow3",
+    "Right"
+   ],
+   [
+    "lead1",
+    "Right",
+    "follow3",
+    "Left"
+   ]
+  ],
+  "k_mm": [
+   [
+    0,
+    15
+   ]
+  ],
+  "floor": "main",
+  "voxel_mm": 0.75,
+  "tol_mm": 0.3,
+  "overlap_mm": 8.0,
+  "smooth_iter": 12,
+  "_doc": "step 18 part C: S9.8 at dial 0.8 and k 15 (main 12-24: accepted once the speck is gone), skin18 v23: as skin18v19_S9.8_k15.json with the patch casting no shadow (the speck was the patch's own shadow on the kept low-poly face past its edge; v22's Phong fade dropped, it changed nothing) and the scene's shadow rays 4 and steps 16 (the speckled shadow under the join); the sliver as v19: from_camera 1.2, 0.35, 0.15, radius 8 cm, 9.4 W",
+  "sliver18": {
+   "from_camera": [
+    1.2,
+    0.35,
+    0.15
+   ],
+   "radius_m": 0.08,
+   "energy": 9.4
+  },
+  "phong": 1.0,
+  "eevee": {
+   "shadow_ray_count": 4,
+   "shadow_step_count": 16
+  },
+  "patch_shadow": false
+ }
+}

@@ -58,7 +58,8 @@ release/
 timing/check/
 
 # Working material from the agent's sessions (measurement scripts, trial outputs, private reference crops): local only,
-# never committed or published, and not in the manifest.
+# never committed or published, and not in the manifest. The exception: 55 settings and scripts that tracked code names (human
+# interventions 173), added one by one with git add -f after a check for anything private.
 scratch/
 
 # Regenerable binaries in archived takes (joints): in the manifest

@@ -6,7 +6,7 @@
 
 **Conflict of interest:** Claude, made by Anthropic, wrote the lyrics, checked the facts and produced the video, and Anthropic is one of the AI companies this public mood is about; the video says so on screen (Partner 5, and the last card). Anthropic has promised Microsoft, Google and Amazon more than $270 billion for computing, and all three own shares in it. Its Microsoft 365 connector failed many requests in the November 2026 outage that the breakdown cites. OpenAI and Meta, both in the song, made tools used here (Codex, SAM 3.1). The creator worked on Outlook and Word at Microsoft from 2014 to 2017. ChatGPT, Gemini and Copilot reviewed an earlier cut ([`log/audits/`](log/audits/)); what Claude didn't take from them went to the human.
 
-This repository is the production record. Claude Code produced the video; a human approved each milestone, picked the takes, supplied what the agent can't reach (Suno, Logic Pro, the instructor's voice, the audits in other labs' apps), and judged the dancing, since the human dances West Coast Swing and the agent doesn't. Every human action is in the human's words in [`log/human_interventions.md`](log/human_interventions.md) (172 entries; about half are on the dance or the hands).
+This repository is the production record. Claude Code produced the video; a human approved each milestone, picked the takes, supplied what the agent can't reach (Suno, Logic Pro, the instructor's voice, the audits in other labs' apps), and judged the dancing, since the human dances West Coast Swing and the agent doesn't. Every human action is in the human's words in [`log/human_interventions.md`](log/human_interventions.md) (173 entries; about half are on the dance or the hands).
 
 **The logs and decisions are written by the agent and are a record of the work, not a statement of fact about any company or person.**
 
@@ -138,7 +138,7 @@ Large files (audio, figures, generated assets, renders) are not in git; [`MANIFE
 - **Environment:** `uv sync` (Python, pinned in `uv.lock`), `npm ci` (Remotion and Puppeteer), Blender 5.2, and ComfyUI for the generated steps.
 - **The dance:** `blender -b --factory-startup --python blender/dance.py -- --span chorus1` (spans are named in [`config/dance.json`](config/dance.json)). The whole plan is simulated once and cached; any frame comes out the same from any span.
 - **Seeds:** every random process reads [`config/seeds.json`](config/seeds.json) (main seed 41). The audio is in the release, but the figure library isn't published, so a clean checkout can read the code and the method but can't render yet.
-- **Not in the repository:** `scratch/` (work in progress and review scripts some log entries cite), the reference photos, and the post-filter model (private for now).
+- **Not in the repository:** most of `scratch/` (work in progress and review scripts some log entries cite; the 55 small settings and scripts that the code and configs name are here, at the paths they are called by), the solver's tables of the hands (106 MB, needed only to solve the dance again, not to replay it), the reference photos, and the post-filter model (private for now).
 
 ## Licences
 

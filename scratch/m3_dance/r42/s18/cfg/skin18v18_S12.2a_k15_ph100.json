@@ -1,0 +1,25 @@
+{
+ "S12.2a": {
+  "pairs": [
+   [
+    "lead1",
+    "Left",
+    "follow3",
+    "Right"
+   ]
+  ],
+  "floor": "main",
+  "voxel_mm": 0.75,
+  "tol_mm": 0.3,
+  "overlap_mm": 8.0,
+  "smooth_iter": 12,
+  "k_mm": [
+   [
+    0,
+    15
+   ]
+  ],
+  "_doc": "step 18 part C: S12.2a k 15 (v8's look) with the patch rounded onto the originals' Phong surface (skin18 v18), to match S12.3",
+  "phong": 1.0
+ }
+}

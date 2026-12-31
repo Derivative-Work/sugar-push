@@ -1,0 +1,123 @@
+{
+ "lead": {
+  "donor": 36,
+  "donor_height": 1.932,
+  "build_height": 1.82,
+  "scale": 0.9421,
+  "candidates": [
+   {
+    "fig": 24,
+    "height": 1.807,
+    "worst_bone": "Spine",
+    "worst_pct": -4.1,
+    "mean_abs_pct": 2.1
+   },
+   {
+    "fig": 18,
+    "height": 1.755,
+    "worst_bone": "LeftUpLeg",
+    "worst_pct": -8.1,
+    "mean_abs_pct": 2.9
+   },
+   {
+    "fig": 32,
+    "height": 1.717,
+    "worst_bone": "LeftUpLeg",
+    "worst_pct": -9.4,
+    "mean_abs_pct": 5.1
+   },
+   {
+    "fig": 44,
+    "height": 1.721,
+    "worst_bone": "LeftUpLeg",
+    "worst_pct": -11.3,
+    "mean_abs_pct": 4.4
+   },
+   {
+    "fig": 20,
+    "height": 1.888,
+    "worst_bone": "Neck",
+    "worst_pct": 13.4,
+    "mean_abs_pct": 5.2
+   },
+   {
+    "fig": 13,
+    "height": 1.811,
+    "worst_bone": "Neck",
+    "worst_pct": 33.3,
+    "mean_abs_pct": 11.9
+   },
+   {
+    "fig": 11,
+    "height": 1.802,
+    "worst_bone": "Neck",
+    "worst_pct": 39.9,
+    "mean_abs_pct": 10.8
+   }
+  ]
+ },
+ "follow": {
+  "donor": 25,
+  "donor_height": 1.865,
+  "build_height": 1.68,
+  "scale": 0.9007,
+  "candidates": [
+   {
+    "fig": 27,
+    "height": 1.651,
+    "worst_bone": "LeftUpLeg",
+    "worst_pct": -5.1,
+    "mean_abs_pct": 2.7
+   },
+   {
+    "fig": 15,
+    "height": 1.68,
+    "worst_bone": "Spine1",
+    "worst_pct": -8.6,
+    "mean_abs_pct": 2.3
+   },
+   {
+    "fig": 9,
+    "height": 1.67,
+    "worst_bone": "LeftUpLeg",
+    "worst_pct": -9.4,
+    "mean_abs_pct": 4.1
+   },
+   {
+    "fig": 21,
+    "height": 1.701,
+    "worst_bone": "Neck",
+    "worst_pct": 9.6,
+    "mean_abs_pct": 4.3
+   },
+   {
+    "fig": 3,
+    "height": 1.615,
+    "worst_bone": "LeftUpLeg",
+    "worst_pct": -12.5,
+    "mean_abs_pct": 3.6
+   },
+   {
+    "fig": 37,
+    "height": 1.615,
+    "worst_bone": "LeftUpLeg",
+    "worst_pct": -12.6,
+    "mean_abs_pct": 3.8
+   },
+   {
+    "fig": 32,
+    "height": 1.717,
+    "worst_bone": "Spine2",
+    "worst_pct": 44.4,
+    "mean_abs_pct": 13.3
+   },
+   {
+    "fig": 44,
+    "height": 1.721,
+    "worst_bone": "Spine2",
+    "worst_pct": 46.6,
+    "mean_abs_pct": 14.7
+   }
+  ]
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "S11.1": {
+  "k_mm": [
+   [
+    0,
+    10
+   ]
+  ],
+  "floor": "variant",
+  "voxel_mm": 0.75,
+  "tol_mm": 0.3,
+  "overlap_mm": 8.0,
+  "smooth_iter": 12,
+  "pairs": [],
+  "pairs_by_variant": {
+   "0": [
+    [
+     "lead0",
+     "Right",
+     "follow3",
+     "Left"
+    ],
+    [
+     "lead0",
+     "Left",
+     "follow3",
+     "Right"
+    ]
+   ],
+   "6": [
+    [
+     "lead6",
+     "Right",
+     "follow3",
+     "Left"
+    ],
+    [
+     "lead6",
+     "Left",
+     "follow3",
+     "Right"
+    ]
+   ]
+  },
+  "_doc": "step 18 (skin18 v24): S11.1's merged skin as S11.3's (coordinator 12-24: dial 0.8, k 10, floor variant), its pairs per montage variant k0 lead0, k6 lead6 with follow3; proposed for S11.1-S11.2 (decisions 238: the cut list fuses S11.1-S11.3)"
+ },
+ "S11.2": {
+  "k_mm": [
+   [
+    0,
+    10
+   ]
+  ],
+  "floor": "variant",
+  "voxel_mm": 0.75,
+  "tol_mm": 0.3,
+  "overlap_mm": 8.0,
+  "smooth_iter": 12,
+  "pairs": [],
+  "pairs_by_variant": {
+   "5": [
+    [
+     "lead5",
+     "Right",
+     "follow3",
+     "Left"
+    ],
+    [
+     "lead5",
+     "Left",
+     "follow3",
+     "Right"
+    ]
+   ],
+   "4": [
+    [
+     "lead4",
+     "Right",
+     "follow3",
+     "Left"
+    ],
+    [
+     "lead4",
+     "Left",
+     "follow3",
+     "Right"
+    ]
+   ]
+  },
+  "_doc": "step 18 (skin18 v24): S11.2's merged skin as S11.3's (coordinator 12-24: dial 0.8, k 10, floor variant), its pairs per montage variant k5 lead5, k4 lead4 with follow3; proposed for S11.1-S11.2 (decisions 238: the cut list fuses S11.1-S11.3)"
+ },
+ "S11.3": {
+  "k_mm": [
+   [
+    0,
+    10
+   ]
+  ],
+  "floor": "variant",
+  "voxel_mm": 0.75,
+  "tol_mm": 0.3,
+  "overlap_mm": 8.0,
+  "smooth_iter": 12,
+  "pairs": [],
+  "pairs_by_variant": {
+   "3": [
+    [
+     "lead3",
+     "Right",
+     "follow3",
+     "Left"
+    ],
+    [
+     "lead3",
+     "Left",
+     "follow3",
+     "Right"
+    ]
+   ],
+   "4": [
+    [
+     "lead4",
+     "Right",
+     "follow3",
+     "Left"
+    ],
+    [
+     "lead4",
+     "Left",
+     "follow3",
+     "Right"
+    ]
+   ]
+  },
+  "_doc": "step 18 (skin18 v24): S11.3's merged skin as S11.3's (coordinator 12-24: dial 0.8, k 10, floor variant), its pairs per montage variant k3 lead3, k4 lead4 with follow3; proposed for S11.1-S11.2 (decisions 238: the cut list fuses S11.1-S11.3)"
+ }
+}

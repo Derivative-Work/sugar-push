@@ -50443,3 +50443,10 @@ S10.3, frames 5966-6046. In `renders/m5/look/final/S10.3`; the one before is in 
 - **README:** written as finished work: what is out and where, what the release's files are and where they unpack, past tense where the work is over, 172 human entries. `LICENSE-media.md` gives the repository's address for the credit.
 - **`METADATA.md`:** the checklist closed but for the Shorts; the title and description as they stand on YouTube, read back from the video's page (public, 282 s, the human's captions file in place). `docs/youtube_description.txt` is that text now.
 - The tag keeps the README from before this entry.
+
+## 272. 2026-12-31 — M8: the settings and scripts the published code names, added to the repository (human interventions 173)
+
+- **Found:** tracked code and configs name 180 files under `scratch/`; 76 have the same content in git at another path, 1 no longer exists, 103 were only on this machine.
+- **Added,** at the paths the code uses: 48 of them (18 settings, 30 scripts, 2.1 MB) and 7 more that those call in turn. `git add -f`, one by one; the rest of `scratch/` stays ignored.
+- **Checked first** for names, addresses, keys, links and private photos: none. They show this machine's paths, as other tracked files do.
+- **Not added:** 55 tables of the hands and arms (106 MB): input for solving the dance again, not for replaying it.

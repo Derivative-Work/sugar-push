@@ -1,0 +1,47 @@
+{
+ "S12.3": {
+  "pairs": [
+   [
+    "lead1",
+    "Left",
+    "follow3",
+    "Right"
+   ]
+  ],
+  "floor": "main",
+  "voxel_mm": 0.75,
+  "tol_mm": 0.3,
+  "overlap_mm": 8.0,
+  "smooth_iter": 12,
+  "k_mm": [
+   [
+    0,
+    15
+   ]
+  ],
+  "_doc": "step 18 part C: S12.3 k 15, the patch rounded onto the originals' Phong surface (skin18 v18), and the face fill faded in over the pull-back, 0 W at 7343 to 6 W at 7541 (smootherstep), held to 7607; 1 m off his head on the camera's line, 20 deg up, 30 cm to the camera's left, cone 25 full blend, the two dancers only",
+  "light18": {
+   "energy": [
+    [
+     7343,
+     0.0
+    ],
+    [
+     7541,
+     6.0
+    ]
+   ],
+   "aim": "camera_line",
+   "aim_at": "head",
+   "dist_m": 1.0,
+   "up_deg": 20,
+   "offset_side_m": -0.3,
+   "spot_deg": 25,
+   "blend": 1.0,
+   "radius_m": 0.25,
+   "color": "#eededc",
+   "receivers": "dancers"
+  },
+  "phong": 1.0
+ }
+}
