@@ -5454,3 +5454,11 @@ Production log 259.
 - **The lace dancers are new to the brief:** in S10.4 the cut list has only her shoes. Kept because they say the bridge's point without a caption: a push needs two who let go. Out again if the human doesn't want them.
 - **She has a face now** with eyes that act, not only a profile. Drawn from nobody.
 - **Credit:** Codex's part in the bridge goes with the other tools in the disclosure.
+
+## 275. The rough cut and the audit (2026-12-30)
+
+Production log 260.
+- **The bridge stays in the cut** in its second version, and the audit text says it is being redrawn: without it the song would have a hole of 16 s, and its caption and motifs are part of the audit.
+- **The makers of the tools are named to the auditors.** The brief discloses Anthropic's and the creator's stakes only. OpenAI, Meta and Alibaba make auditors as well as tools used here, so each should know it. Whether the end card says so too is for the human; the audit asks.
+- **Qwen is no longer a clean control:** Alibaba's Wan made the stills. DeepSeek has no part in the picture.
+- **Open for the human:** the end card's final text (the "Video" line, the count of interventions, the audit line).

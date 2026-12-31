@@ -1887,3 +1887,19 @@ Append-only. Every human action: when, what, and why.
 * 0:18 in `final_chorus_b` looks CG rather than melted -- it's the lead's skin and helmet hair I think"
 - **Done by the agent:** Codex briefed for a version of its own (production log 259); the man in the T-shirt made again in both his cuts (production log 258), sent as `final_chorus_c.mp4`.
 - **Still open:** the word on the new version, and on the ending, chorus 2, verse 3, the rest of the melt and the breakdown.
+
+## 156. 2026-12-30 — The bridge: Codex draws, but over filmed movement
+
+- **Shown:** `bridge_c.mp4`, `final_chorus_c.mp4`, `prelude_a.mp4` (production log 258, 259).
+- **What** (verbatim): "While the animation quality is better, the drawings are still a little uncanny in ways that don't suit this, mostly around changing finger lengths and hand movements. There's one part where the wrist is bent beyond what should be possible on a person. It's AI melt, yes, but not the right kind and not at the right time.
+
+See about generating frames or video for it to animate against -- it seems to be good at the drawing part, just not the animation"
+- **Taken as:** the bridge stays clean (brief), so its hands have to be right. The place meant is probably S10.1, 5868 to 5904 (her far wrist). Film of an actress is generated for S10.1, S10.2, S10.3 and S10.6 and Codex draws over it.
+- **Still open:** no word on the opening and the final chorus sent with it, nor on the other sections waiting.
+
+## 157. 2026-12-30 — A rough cut of the whole film, for review and audit
+
+- **What** (verbatim): "Do you have enough to assemble a rough cut of the whole thing other than this for review and audit"
+- **"This"** is the bridge, which Codex is drawing over film at the time (156).
+- **Done by the agent:** `rough_a.mp4` (production log 260), sent as a 720p copy with the audit text and seven sheets of stills.
+- **Still open:** the review; the audits in each lab's app (the M6 gate).

@@ -50191,3 +50191,19 @@ Frames 5782-6269, 3:12.7 to 3:29. Sent: `renders/m5/look/reel/bridge_c.mp4` (569
 **Faults left:** the phone comes up fast and hides her face for a few frames; the bead of sweat is hard to see on a phone. The start of `final_chorus_c.mp4` (its first 24 frames) still shows the old drawing of S10.6.
 
 **Power:** Codex's runs, the copying and the edit weren't power-logged.
+
+## 260. 2026-12-30 — M5/M6: a rough cut of the whole film, and the audit text brought in line with it (decisions 275; human interventions 157)
+
+- **The cut:** `scripts/power_run.sh m5_look71_rough 'scripts/m5/capped.sh 14 scripts/m5/rough_cut.sh rough_a 14'` (new: `scripts/m5/look_edit.py` on six pieces at once, joined, the music laid once) -> `renders/m5/look/reel/rough_a.mp4`, frames 0-7967, 4:25.6, 1080p, 441 MB. Music: `audio/postfilter/sugar-push-master-2026-12-29-deslopped.wav` (258.0 s; the last 7.6 s of the end card are silent).
+- **What is in it:** every section in the photoreal look, the bridge in Codex's second version (production log 259) to hold its place. Not in the look: 104 frames of S1.1 (the dark under the opening card) and S12.4 (the end card as installed).
+- **The small copy:** `scripts/m5/look_small720.sh` -> `rough_a_720.mp4`, 1280x720, 725 kbit/s, 29.6 MB.
+- **For apps that can't watch a film:** `scripts/m5/audit_sheets.py renders/m5/look/reel/rough_a.mp4 renders/m5/look71/audit 2 4 5` -> seven sheets, a still every two seconds with its time and shot.
+- **The audit text** (`docs/audit_prompt.txt`) checked against the cut and changed: what is attached; a time for each section; the bridge as it is now (a drawn woman with a face, not "a featureless figure"; being redrawn); the final chorus's squares; her phone face-up on the chair; the old end card; and the makers of the tools under "who has a stake": OpenAI (Codex: the bridge, the couple's clothes and hair, the coat), Meta (SAM 3.1: outlines for the bridge), Alibaba (Wan 2.2), Lightricks (LTX-2.5), Black Forest Labs (FLUX.2), Suno. The auditors' table in `log/audits/prompt.md` has them too. **Not checked again:** the facts and their sources (last at production log 119 and before).
+
+**Checked:** 7968 frames, no decoding error; black only at 0:00 to 0:03 and in the two bars of silence (3:07 to 3:10); all 133 stills looked at; two dark frames of the small copy at full size.
+
+**Faults seen:** the end card is an old one: no "Dance" line, a "Video" line that names no model, the blanks "[n]", "[labs]" and "[date]".
+
+**Power:**
+- `m5_look71_rough`: "Power, whole run: 155 s; GPU 0.865 Wh, mean 20.1 W, peak 22.9 W, peak 223.0 MiB; UPS 13.019 Wh, mean 305.4 W, peak 333.0 W, ONLINE". Codex was drawing at the same time.
+- The small copy and the sheets weren't power-logged.

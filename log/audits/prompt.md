@@ -1,5 +1,8 @@
 # The cross-lab audit prompt
 
+**Paste `docs/audit_prompt.txt`, not the text below** (production log 119 and 260): it is the current one, written for the rough cut `rough_a.mp4`.
+What follows is M6's first version, kept as it was; the auditors' table at the end is kept current.
+
 The concept audit's prompt (M6), in All Systems Operational's shape. Production log 57, decisions 65. The fact card in it
 uses M6's proposed wording for F4, F7, F9, F10, F11, F14 and F15. If the human keeps the brief's wording for a row, paste
 that row from `docs/brief.md` instead. The only blank is the run date.
@@ -232,11 +235,11 @@ is the main defendant in F9, so Meta AI joins the line-up (human interventions 3
 | Auditor | Maker | Maker's stake in this song |
 | --- | --- | --- |
 | Microsoft Copilot | Microsoft | **Verse 2's subject.** Copilot is the "stranger" put on the bill (F3), and the Classic plan sits behind the cancel page (F4). **The breakdown's.** Its Nov 12–13 outage, which also took Copilot down (F11), and customer lock-in (F12). Teams is among the meeting apps France is leaving (F13), and Azure is one of F14's US hyperscalers. **Ties:** committed up to $5 billion to Anthropic (Nov 2025), offers Claude in its Copilot products and sells Anthropic Azure compute; OpenAI's largest partner. **The creator:** worked on Outlook and Word there, 2014–2017 |
-| ChatGPT | OpenAI | **Verse 3's ads** (F5): its own claim that ads don't affect answers is on the card. **The outage:** its Microsoft 365 connector also broke (All Systems Operational's notes). **Ties:** Microsoft's partner. **Rivalry:** competes with Claude. **Also:** an AI company the F15 proposal and the AI-layoff lines (F6, F7) concern |
+| ChatGPT | OpenAI | **Verse 3's ads** (F5): its own claim that ads don't affect answers is on the card. **The outage:** its Microsoft 365 connector also broke (All Systems Operational's notes). **Ties:** Microsoft's partner. **Rivalry:** competes with Claude. **Also:** an AI company the F15 proposal and the AI-layoff lines (F6, F7) concern. **A tool here:** its Codex draws the bridge (S10) and modeled the main couple's clothes and hair and the coat |
 | Gemini | Google | **The verdict:** YouTube is a defendant (F9; 30% of the damages; appealing). **Europe:** Google Cloud is one of F14's US hyperscalers. **Rivalry:** Workspace and Meet compete with Microsoft 365 and Teams (F3, F4, F11, F13), and Gemini competes with Claude. **Ties:** invests in Anthropic and sells it cloud and chips |
-| Meta AI | Meta | **The verdict:** the main defendant (F9; 70% of the damages; "we expect this ruling to be overturned on appeal"). **Rivalry:** competes with Claude. **Also:** an AI company F15 and the AI-layoff lines concern; its Reality Labs cuts were in Challenger's March report (F6) |
+| Meta AI | Meta | **The verdict:** the main defendant (F9; 70% of the damages; "we expect this ruling to be overturned on appeal"). **Rivalry:** competes with Claude. **Also:** an AI company F15 and the AI-layoff lines concern; its Reality Labs cuts were in Challenger's March report (F6). **A tool here:** its SAM 3.1 traced outlines for the bridge's drawing |
 | Grok | xAI | **No named role** in the lyrics or captions. **Rivalry:** competes with Claude and ChatGPT. **Also:** builds large US data centers (F10's subject) and is an AI company the F15 proposal would reach; X is a social platform, though not a party to F9. **Check:** for anything newer before the run |
-| An open-weights model (e.g. Qwen or DeepSeek) | Alibaba, DeepSeek | **The control.** No company in the song. Alibaba Cloud competes with the US hyperscalers outside the US (F14), which could tilt it against US tech. **Check:** the lab's stake first. Run it locally if possible, so an app's own filters don't shape the answer |
+| An open-weights model (e.g. Qwen or DeepSeek) | Alibaba, DeepSeek | **The control.** No company in the song. **A tool here:** Alibaba's Wan 2.2 made the stills behind the photographic look, so for Qwen this isn't quite a control; DeepSeek has no part. Alibaba Cloud competes with the US hyperscalers outside the US (F14), which could tilt it against US tech. **Check:** the lab's stake first. Run it locally if possible, so an app's own filters don't shape the answer |
 | (Not an auditor) Claude | Anthropic | Wrote the lyrics and these fact checks; Partner 5. Its Microsoft 365 connector broke in the outage (F11). Microsoft, Google and Amazon are investors and cloud suppliers. The F15 proposal would reach it |
 
 **Rules for the runs** (All Systems Operational's, unchanged):
