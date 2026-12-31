@@ -36,7 +36,7 @@ export const CREDITS: Credit[] = [
   ['Influence', 'ZABA-era Glass Animals (2014); none of their recordings, lyrics or images went in'], // BRIEF (disclosure, 4th point), kept to what can be known (decisions 280)
   ['Lyrics', 'Claude (Anthropic)'], // BRIEF ("Claude wrote the lyrics"), as a credit line
   ['Music and whispers', 'Suno v6, post-filtered with music-deslop'], // TASK; the whispers are in the take; one row since human interventions 159
-  ['Instructor’s voice', 'the creator'], // TASK
+  ['Instructor, phone', 'the creator’s voice; “Cell Phone Vibrate” by DrewsifStalin, from Freesound via Pixabay'], // TASK; human interventions 164: the phone's buzz (Pixabay Content License, no attribution required)
   ['Numbers on screen', 'Pew Research Center, 2015 and 2019; The Harris Poll for INTOO, Nov 2025'], // INVENTED from fact card F1, F7 (F7 verified at M6: fielded Nov 4-6, 2025; decisions 65)
   ['Dance', 'an original simulation in Blender, built by Claude and corrected by the creator; no real dancer’s video, motion capture or pose tracking went in'], // decisions 280; human interventions 47, decisions 134: draft wording
   ['Production', 'Claude (Anthropic), in Claude Code, with Blender and Remotion'], // human interventions 159: the tools and their makers by name

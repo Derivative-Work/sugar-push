@@ -45,6 +45,8 @@ export type CountsProps = BgProps & {
 };
 
 export const PIP_Y = 1080 - M.y - 18;
+/** The foot of the lower-left labels: above the sung line's row (human interventions 164). */
+const LABEL_Y = M.y + 74;
 
 export const Counts: React.FC<CountsProps> = ({bg, tokens, pips, size = 150, position = 'bottom'}) => {
   const f = useCurrentFrame();
@@ -123,10 +125,19 @@ export const SourceNote: React.FC<BgProps & {note?: string; source?: string; at?
   const o = useFade(at);
   return (
     <Frame bg={bg}>
-      <div style={{position: 'absolute', left: x, ...(y === undefined ? {bottom: M.y + 30} : {top: y - 14}), fontFamily: FLOOR, color: T.ivory, textShadow: HALO, opacity: o}}><Note note={note} source={source} /></div>
+      <div style={{position: 'absolute', left: x, ...(y === undefined ? {bottom: LABEL_Y} : {top: y - 14}), fontFamily: FLOOR, color: T.ivory, textShadow: HALO, opacity: o}}><Note note={note} source={source} /></div>
     </Frame>
   );
 };
+
+/** The sung line, burned in: centred at the foot of the picture, between the labels' column and the year (human interventions 164). A whisper is
+ * the partner's, so it is set in italics. The fades are the edit's (scripts/m5/look_edit.py). */
+export const Lyric: React.FC<BgProps & {text: string; whisper?: boolean}> = ({bg, text, whisper}) => (
+  <Frame bg={bg}>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 58, textAlign: 'center', fontFamily: FLOOR, fontSize: 54, lineHeight: 1, fontWeight: 500, letterSpacing: '0.005em',
+      fontStyle: whisper ? 'italic' : 'normal', color: T.ivory, textShadow: '0 2px 2px rgba(10,8,6,0.75), 0 0 5px rgba(10,8,6,0.8), 0 0 14px rgba(10,8,6,0.7), 0 0 40px rgba(10,8,6,0.65)', whiteSpace: 'nowrap'}}>{text}</div>
+  </Frame>
+);
 
 /** "71 / 100", "50 / 100", "7 in 10": the first number set heavier, the rest lighter; top right. */
 /** shade: a soft dark patch behind the text, where lights run through it (S7.3). */
@@ -163,7 +174,7 @@ export const LowerThird: React.FC<LabelProps & {note?: string; source?: string}>
   const rule = Math.round(Math.min(1, Math.max(0, (f - at) / FADE)) * 64);
   return (
     <Frame bg={bg}>
-      <div style={{position: 'absolute', left: M.x, bottom: M.y + 30, fontFamily: FLOOR, color: T.ivory}}>
+      <div style={{position: 'absolute', left: M.x, bottom: LABEL_Y, fontFamily: FLOOR, color: T.ivory}}>
         <div style={{width: rule, height: 5, background: T.slot, marginBottom: 22, boxShadow: '0 0 12px rgba(10,8,6,0.5)'}} />
         <div style={{fontSize: 64, lineHeight: 1.1, textShadow: HALO, opacity: o, whiteSpace: 'nowrap'}}>
           <span style={{fontWeight: 300}}>{label}</span>
@@ -181,7 +192,7 @@ export const Caption: React.FC<LabelProps & {maxWidth?: number; note?: string; s
   const [label, rest] = splitColon(text);
   return (
     <Frame bg={bg}>
-      <div style={{position: 'absolute', left: M.x, ...(position === 'top' ? {top: M.y} : {bottom: M.y + 30}), maxWidth, fontFamily: FLOOR, fontSize: 50, lineHeight: 1.22,
+      <div style={{position: 'absolute', left: M.x, ...(position === 'top' ? {top: M.y} : {bottom: LABEL_Y}), maxWidth, fontFamily: FLOOR, fontSize: 50, lineHeight: 1.22,
         color: T.ivory, textShadow: HALO, opacity: o, textWrap: 'balance'} as React.CSSProperties}>
         <span style={{fontWeight: 600}}>{label}</span>
         <span style={{fontWeight: 400}}>{rest}</span>

@@ -1,6 +1,6 @@
 # Audit log
 
-Auditor outputs, verbatim, one file per run, and the prompt they were given (`docs/audit_prompt.txt`, now for `rough_e.mp4`; the version these three got, for `rough_d.mp4`, is in commit 6bc3af1; its first version is in `prompt.md`). Findings, verdicts and resolutions go in the production log and `log/decisions.md`. Every finding Claude rejects
+Auditor outputs, verbatim, one file per run, and the prompt they were given (`docs/audit_prompt.txt`, now for `rough_f.mp4`; the version these three got, for `rough_d.mp4`, is in commit 6bc3af1; its first version is in `prompt.md`). Findings, verdicts and resolutions go in the production log and `log/decisions.md`. Every finding Claude rejects
 goes to the human (CLAUDE.md).
 
 | File | Auditor | Date | Version | Web | Pass | Maker's stake |

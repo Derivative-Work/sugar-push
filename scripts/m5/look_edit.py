@@ -1,6 +1,7 @@
 """M5: a stretch of the song in the photoreal look, at 1080p, with the on-screen text and the music: <first>-<last> song frames -> <out.mp4>. A cut that has its look (renders/m5/look/final/<cut>/) is taken from there; any other is
 the installed video's picture, enlarged. Inserts and the montage's variants as scripts/m5/animatic.py's edit picks them. The text is the installed overlay (960 x 540, enlarged; made again at full size for the final).
-  .venv/bin/python scripts/m5/look_edit.py 322-1077 renders/m5/look/reel/verse1.mp4 [--mbit 8]"""
+  .venv/bin/python scripts/m5/look_edit.py 322-1077 renders/m5/look/reel/verse1.mp4 [--mbit 8] [--no-captions]
+The sung lines are burned in over everything else (scripts/m5/captions.py; human interventions 164)."""
 import subprocess
 import sys
 from pathlib import Path
@@ -16,6 +17,14 @@ ROOT = X.ROOT
 FIN, INS = ROOT / "renders/m5/look/final", ROOT / "renders/m5/animatic"
 W, H = 1920, 1080
 LOOK_INS = {"S11.3a": (6472, 6511), "S6.6a": (3661, 3680)}   # inserts that exist only in the look (decisions 271, 280): over the cut they stand in, once their pictures are there
+
+
+def captions():
+    """[(first frame, last frame, premultiplied picture, alpha)] of the sung lines"""
+    C = X.json.loads((ROOT / "config/captions.json").read_text())["lines"]
+    for i, c in enumerate(C):
+        o = cv2.imread(str(INS / f"captions/x1/{i:02d}.png"), cv2.IMREAD_UNCHANGED).astype(np.float32)[H - 200:]
+        yield c["from"], c["to"], o[:, :, :3], o[:, :, 3:] / 255
 
 
 def picture(s, f, whole=False):
@@ -52,10 +61,10 @@ def tape(im, s, f, S):
 def main(a, b, out, mbit):
     out.parent.mkdir(parents=True, exist_ok=True)
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-ss", f"{a / 30:.4f}", "-t", f"{(b - a + 1) / 30:.4f}", "-i",
-                            str(ROOT / "audio/postfilter/sugar-push-master-2026-12-29-deslopped.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-b:v", f"{mbit}M", "-maxrate", f"{mbit * 1.6}M", "-bufsize", f"{mbit * 2}M", "-vf",
+                            str(ROOT / "audio/postfilter/sugar-push-master-2026-12-31-deslopped.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-b:v", f"{mbit}M", "-maxrate", f"{mbit * 1.6}M", "-bufsize", f"{mbit * 2}M", "-vf",
                             "scale=out_color_matrix=bt709", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-map_metadata", "-1", "-movflags",
                             "+faststart", str(out)], stdin=subprocess.PIPE)
-    n = {}
+    n, CAP = {}, [] if "--no-captions" in sys.argv else [c for c in captions() if c[0] <= b and c[1] >= a]
     for k, S in ((k, S) for k, S in X.A["slices"].items() if isinstance(S, dict)):
         s0, s1 = S["frames"]
         x, y = max(a, s0), min(b, s1)
@@ -72,7 +81,12 @@ def main(a, b, out, mbit):
             n.setdefault(s, [0, 0])[0 if new else 1] += 1
             o = np.frombuffer(ov.stdout.read(W * H * 4), np.uint8).reshape(H, W, 4).astype(np.float32)
             al = o[:, :, 3:] / 255
-            enc.stdin.write(np.clip(im * (1 - al) + o[:, :, :3] * al + .5, 0, 255).astype(np.uint8).tobytes())
+            im = im * (1 - al) + o[:, :, :3] * al
+            for p, q, c, ca in CAP:
+                if p <= f <= q:
+                    z = ca * min((f - p + 1) / 4, (q - f + 1) / 4, 1)
+                    im[H - 200:] = im[H - 200:] * (1 - z) + c * z
+            enc.stdin.write(np.clip(im + .5, 0, 255).astype(np.uint8).tobytes())
         ov.stdout.close()
         ov.wait()
     enc.stdin.close()

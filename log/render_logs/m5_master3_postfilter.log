@@ -1,0 +1,27 @@
+  fallback 0:00.3-0:02.6: model output was noisy there, faded to 95% of its change
+  fallback 1:40.8-1:46.7: model output was noisy there, passed through unprocessed
+  fallback 3:53.3-3:58.7: model output was noisy there, faded to 85% of its change
+/home/antiai-aiclub/Projects/sugar-push/audio/track/sugar-push-master-2026-12-31.wav -> /home/antiai-aiclub/Projects/sugar-push/audio/postfilter/sugar-push-master-2026-12-31-deslopped.wav (258.0 s, strength 1.0, latent null)
+	Command being timed: "uv run --frozen python -m postfilter.infer --in /home/antiai-aiclub/Projects/sugar-push/audio/track/sugar-push-master-2026-12-31.wav --out /home/antiai-aiclub/Projects/sugar-push/audio/postfilter/sugar-push-master-2026-12-31-deslopped.wav --ckpt ../music-deslop-data/release/m6f_10k.safetensors --source suno"
+	User time (seconds): 23.98
+	System time (seconds): 16.62
+	Percent of CPU this job got: 131%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:30.81
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6990984
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1730
+	Minor (reclaiming a frame) page faults: 2365020
+	Voluntary context switches: 3423
+	Involuntary context switches: 644
+	Swaps: 0
+	File system inputs: 213472
+	File system outputs: 145144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

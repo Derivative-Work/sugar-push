@@ -50339,3 +50339,25 @@ S10.3, frames 5966-6046. In `renders/m5/look/final/S10.3`; the one before is in 
 - `m5_look73_roughe`: "Power, whole run: 340 s; GPU 1.74 Wh, mean 18.4 W, peak 23.2 W, peak 223.0 MiB; UPS 26.226 Wh, mean 281.1 W, peak 324.0 W, ONLINE"
 - `m5_look73_roughf`: "Power, whole run: 188 s; GPU 0.965 Wh, mean 18.5 W, peak 23.76 W, peak 223.0 MiB; UPS 13.575 Wh, mean 263.5 W, peak 324.0 W, ONLINE"
 - `m5_look73_card2`: "Power, whole run: 167 s; GPU 0.841 Wh, mean 18.1 W, peak 22.18 W, peak 223.0 MiB; UPS 9.982 Wh, mean 214.4 W, peak 324.0 W, ONLINE"
+
+## 267. 2026-12-31 — M5/M6: the new master, burned captions, one upscaling test, and cut F (decisions 281 and 282; human interventions 164 and 165)
+
+- **New master:** `audio/track/sugar-push-master-2026-12-31.wav`, the human's file, sha256 `8fa8dd19908d3fb1…`, 258.0 s, peak -1.04 dBFS. Against the last one (`blender/shotfix/look/r71/master_cmp.py`): no shift in 21 windows; the instructor is about 1.5 dB louder in the count-in (5.0-10.3 s), "Thank your partner, rotate" (35.0-36.9 s) and the second "Rotate" (100.2-101 s). **The last "Rotate" (4:11) is unchanged.**
+- **Post-filter** (`blender/shotfix/look/r74/deslop.sh`): `audio/postfilter/sugar-push-master-2026-12-31-deslopped.wav`, no shift, peak -0.39 dBFS, -13.9 LUFS. It fell back at 0:00.3-0:02.6 (95%) and 3:53.3-3:58.7 (85%) and passed 1:40.8-1:46.7 through unfiltered. Two runs before it did nothing: `m5_master3_postfilter` (script not executable) and `m5_filter3` (our own guard stopped it).
+- **Captions:** `scripts/m5/captions.py` makes 69 lines (`config/captions.json`, from `timing/timing_map.json`) as pictures; `scripts/m5/look_edit.py` lays them on with four-frame fades. New component `Lyric` in `remotion/src/components/Floor.tsx`; labels, captions and notes there 44 px higher. The Forrester line is out of `config/notes.json`.
+- **End card:** the row "Instructor, phone" names the phone's sound. Texts changed: `docs/sources.md`, `docs/youtube_description.txt`, `docs/audit_prompt.txt`, `LICENSE-media.md`.
+- **Upscaling test** (`scripts/m5/upscale.py`, by `scratch/m5_review/r50/look3_run.sh`): SeedVR2 7B sharp, S8.3 frames 4715-4739 to 3840 x 2160, 203.3 s with loading, 8.13 s a frame. Faces, colors and the melt stay; hardly any detail over plain enlargement, and a faint fine grid on her cheek. Turned down by the human.
+- **Cut F** (`blender/shotfix/look/r74/roughf.sh`, `roughf2.sh`): `renders/m5/look/reel/rough_f.mp4`; small copy and eight sheets in `renders/m5/look74/audit_f/`. The last piece was made twice: in the first go "The faces change, the hands don't…" stood beside "Rotate." at the end; it now ends six frames before it. The first go is in `renders/m5/look74/old/`.
+- **Deleted, with the human's word (164):** the four `old` folders named there. The committed MANIFEST.sha256 drops the 38,843 entries under those folders whose files are gone (some from earlier approved deletions) and gains 111.
+
+**Checked:** all 69 captions, one frame each, in the finished cut: none meets the year, a count, a label or a pop-up, and no two overlap; the shortest stays 1.5 s. Every kind of label with a caption under it, and twelve of these frames at 426 x 240. The last caption is gone before "Rotate." fades in. The end card fits. 8,448 frames, 4:41.6, sound to the end, decodes. The picture under the text wasn't changed or compared again.
+
+**Not checked:** the new sound by ear.
+
+**Power:**
+- `m5_deslop31`: "Power, whole run: 36 s; GPU 2.121 Wh, mean 206.8 W, peak 556.81 W, peak 4055.0 MiB; UPS 3.363 Wh, mean 416.2 W, peak 711.0 W, ONLINE"
+- `m5_upscale_t1`: "Power, whole run: 226 s; GPU 14.245 Wh, mean 225.9 W, peak 575.69 W, peak 18913.0 MiB; UPS 23.311 Wh, mean 372.6 W, peak 756.0 W, ONLINE"
+- `m5_look74_roughf`: "Power, whole run: 350 s; GPU 1.949 Wh, mean 20.0 W, peak 24.39 W, peak 223.0 MiB; UPS 27.674 Wh, mean 284.6 W, peak 333.0 W, ONLINE"
+- `m5_look74_last2`: "Power, whole run: 155 s; GPU 0.795 Wh, mean 18.5 W, peak 22.97 W, peak 223.0 MiB; UPS 8.805 Wh, mean 207.5 W, peak 324.0 W, ONLINE"
+- `m5_master3_postfilter`: "Power, whole run: 21 s; GPU 0.107 Wh, mean 18.3 W, peak 19.37 W, peak 223.0 MiB; UPS 0.723 Wh, mean 123.5 W, peak 126.0 W, ONLINE"
+- `m5_filter3`: "Power, whole run: 36 s; GPU 2.09 Wh, mean 204.0 W, peak 550.96 W, peak 4055.0 MiB; UPS 3.345 Wh, mean 392.9 W, peak 711.0 W, ONLINE"

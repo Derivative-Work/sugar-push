@@ -37,6 +37,9 @@ before release.
   used under their own licences and terms and aren't offered here. Where those terms limit what can be passed on, or
   where the law gives generated material no copyright, this licence covers only what is ours to license. The music was
   made on a paid Suno plan (`docs/suno/clip.json`).
+- **The phone's buzz** in the mix is "Cell Phone Vibrate (High Quality)" by DrewsifStalin, from Freesound via
+  [Pixabay](https://pixabay.com/sound-effects/technology-cell-phone-vibrate-high-quality-34034/), under the Pixabay
+  Content License, which doesn't allow it to be passed on by itself: its stem isn't published or licensed here.
 - **The Suno page records** in `docs/suno/` are Suno's metadata for the take, kept as a record.
 - **Company and product names** in the captions and sources belong to their owners.
 - **The news reports, polls and company statements** behind the fact card are cited, not reproduced.

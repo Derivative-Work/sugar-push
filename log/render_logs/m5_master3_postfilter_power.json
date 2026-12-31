@@ -1,0 +1,56 @@
+{
+  "name": "m5_master3_postfilter",
+  "run": {
+    "window": [
+      "2026-12-31T01:51:34-05:00",
+      "2026-12-31T01:51:55-05:00"
+    ],
+    "seconds": 21.0,
+    "gpu": {
+      "energy_wh": 0.107,
+      "samples": 22,
+      "peak_power_w": 19.37,
+      "mean_power_w": 18.3,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 15.0
+    },
+    "ups": {
+      "energy_wh": 0.723,
+      "samples": 22,
+      "failed_samples": 0,
+      "peak_power_w": 126.0,
+      "mean_power_w": 123.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T01:51:37-05:00",
+        "2026-12-31T01:51:52-05:00"
+      ],
+      "seconds": 15.0,
+      "gpu": {
+        "energy_wh": 0.071,
+        "samples": 15,
+        "peak_power_w": 18.8,
+        "mean_power_w": 18.2,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 0.493,
+        "samples": 15,
+        "failed_samples": 0,
+        "peak_power_w": 126.0,
+        "mean_power_w": 125.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 bash scratch/m5_review/r50/guard.sh scratch/m5_review/r74/deslop.sh"
+    }
+  ]
+}

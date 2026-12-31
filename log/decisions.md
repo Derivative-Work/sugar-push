@@ -5541,3 +5541,17 @@ Human interventions 163, production log 266. Files in `log/audits/`. G = Gemini 
 - **Sound** (O): the instructor covers "it's sweet, it's sweet like that" at 0:35; the last "Cancel anytime" and "Sugar… push" are faint. The human's mix.
 
 **From here on:** the man with the notebook, the camcorder and the tapes don't stand next to a caption that names a company. The DJ's monitor in S5.5 is the exception left, see above.
+
+## 281. The words are burned in; the Forrester line leaves the screen; the audit's list is closed (2026-12-31)
+
+Human interventions 164, production log 267.
+- **Closed by the human:** the REC mark stays ("necessary to anchor 'All you wanted was the *tapes*'"), the DJ's fader stays, the lyrics don't change, the instructor's line stays over "it's sweet like that" (put there on purpose), the last faint "Cancel anytime" stays (it came with the take, and suits a lead who isn't a reliable narrator), and so do the smaller points.
+- **Forrester:** off the screen; the lace dancers have their shot alone. The forecast stays in `docs/sources.md` (F14) and in the description.
+- **Captions, `scripts/m5/captions.py`:** the words as sung, not as written; one line at a time from its first word; centred at the foot; whispers in italics, since they are the partner's; no comma or full stop at a line's end. **The instructor isn't captioned:** he is clear, his counts and "ROTATE" are on screen, and at 0:35 a second line would fight the lyric it covers. They are laid on in the edit, so a version without them is one flag (`--no-captions`).
+- **The labels at the lower left stand 44 px higher,** so that a fact and a sung line are never in one row.
+- **The phone's buzz is credited by name,** though Pixabay's license doesn't ask for it, in the instructor's row, so the card gets no longer. Its stem can't be passed on by itself: `LICENSE-media.md`.
+- **Proposed, not done: the whole sugar push (3).** S4.6 from beat 90 instead of 92, 0:59.9 to 1:03.9, from the side with their feet in the picture. The couple already dances one plain, unpaused push there (`config/m5_sequence.json`, 90-96); the cut shows its last four beats from the waist up. S4.5 loses two beats, but she has turned to the door by then. "The sugar push: a West Coast Swing move that ends where it began" would move there from S4.4, where they are in fact dancing a sugar tuck.
+
+## 282. The video stays at 1080p (2026-12-31)
+
+Human interventions 165. One test ran: SeedVR2 7B "sharp" on S8.3, frames 4715-4739, 1920 x 1080 to 3840 x 2160 (`scripts/m5/upscale.py`, `renders/m5/upscale/s8_3/`; production log 267). It kept the faces but drew edges and a fine grid instead of detail; the human turned it down. At its 8.1 s a frame the film's roughly 7,000 generated frames would have taken about 16 h. Not tried: 1440p, the 3B model, the other seven shots planned.

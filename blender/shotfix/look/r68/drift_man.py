@@ -3,7 +3,7 @@ import cv2, numpy as np, re, shutil
 from pathlib import Path
 R = Path("/home/antiai-aiclub/Projects/sugar-push"); O = R / "renders/m5/look/out"; t = (R / "scratch/m5_review/r68/drift68.py").read_text(); ns = {}
 exec("import numpy as np, cv2\n" + "\n".join(l for l in t[t.index("P0 = "):t.index("a = cv2.resize")].splitlines()), ns)
-src = O / "S11.3kd_set/6463.png"; keep = R / "renders/m5/look/old/S11.3kd_set1/6463_whole.png"
+src = O / "S11.3kd_set/6463.png"; keep = R / "renders/m5/look68/keep/S11.3_6463_whole.png"
 if not keep.exists(): shutil.copy(src, keep)
 b, a = cv2.imread(str(keep))[:, :, :3].astype(np.float32), cv2.imread(str(O / "S11.3k3_set/6463.png"))[:, :, :3].astype(np.float32); h, w = b.shape[:2]
 X = np.interp(np.arange(1280), [600, 708, 826, 902, 1002, 1280], [590, 712, 770, 838, 944, 1220]).astype(np.float32); Y = ((np.arange(720) + 3.039) / 1.133).astype(np.float32); X, Y = np.meshgrid(X, Y)

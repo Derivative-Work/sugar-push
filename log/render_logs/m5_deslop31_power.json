@@ -1,0 +1,56 @@
+{
+  "name": "m5_deslop31",
+  "run": {
+    "window": [
+      "2026-12-31T01:52:58-05:00",
+      "2026-12-31T01:53:34-05:00"
+    ],
+    "seconds": 36.0,
+    "gpu": {
+      "energy_wh": 2.121,
+      "samples": 37,
+      "peak_power_w": 556.81,
+      "mean_power_w": 206.8,
+      "peak_mem_mib": 4055.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 3.363,
+      "samples": 24,
+      "failed_samples": 0,
+      "peak_power_w": 711.0,
+      "mean_power_w": 416.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T01:53:01-05:00",
+        "2026-12-31T01:53:32-05:00"
+      ],
+      "seconds": 31.0,
+      "gpu": {
+        "energy_wh": 2.075,
+        "samples": 31,
+        "peak_power_w": 556.81,
+        "mean_power_w": 242.4,
+        "peak_mem_mib": 4055.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 3.2,
+        "samples": 20,
+        "failed_samples": 0,
+        "peak_power_w": 711.0,
+        "mean_power_w": 470.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "bash scratch/m5_review/r74/deslop.sh"
+    }
+  ]
+}

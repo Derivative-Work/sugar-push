@@ -1,0 +1,56 @@
+{
+  "name": "m5_upscale_t1",
+  "run": {
+    "window": [
+      "2026-12-31T01:54:20-05:00",
+      "2026-12-31T01:58:06-05:00"
+    ],
+    "seconds": 226.1,
+    "gpu": {
+      "energy_wh": 14.245,
+      "samples": 227,
+      "peak_power_w": 575.69,
+      "mean_power_w": 225.9,
+      "peak_mem_mib": 18913.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 23.311,
+      "samples": 158,
+      "failed_samples": 0,
+      "peak_power_w": 756.0,
+      "mean_power_w": 372.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T01:54:23-05:00",
+        "2026-12-31T01:58:04-05:00"
+      ],
+      "seconds": 221.0,
+      "gpu": {
+        "energy_wh": 14.191,
+        "samples": 221,
+        "peak_power_w": 575.69,
+        "mean_power_w": 231.3,
+        "peak_mem_mib": 18913.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 23.217,
+        "samples": 155,
+        "failed_samples": 0,
+        "peak_power_w": 756.0,
+        "mean_power_w": 377.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "HEAVY=1 LOOK3=scripts/m5/upscale.py bash scratch/m5_review/r50/look3_run.sh 'run s8_3:renders/m5/look/final/S8.3:4715-4739'"
+    }
+  ]
+}

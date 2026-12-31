@@ -26,7 +26,6 @@ The fact card of the song and the video: each number, caption and lyric that res
 | 3:01 | **Nov 12:** Microsoft 365 outage. Most users couldn't reach their email for about a day. *Microsoft* | F11, below | See F11 |
 | 3:05 | Microsoft's shares barely moved. One view: its "business customers are locked in". *Finimize* | F12, below | See F12 |
 | 3:18 | **Sitting out:** France's civil service, off US meeting apps by 2027. The government's goal. *Euronews, Jan 2026* | F13, below | See F13 |
-| 3:22 | 2026 forecast: no European enterprise fully leaves US cloud giants. *Forrester* | F14, below | See F14 |
 
 "1 new dance request", "Sponsored" and "Partner 3" and "Partner 4" are invented labels. The whispers ("Cancel anytime", "They all come back") are stock marketing phrases, not quotes from any company.
 

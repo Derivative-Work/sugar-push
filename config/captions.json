@@ -1,0 +1,419 @@
+{
+ "_doc": "made by scripts/m5/captions.py from timing/timing_map.json: song frames, both ends included",
+ "lines": [
+  {
+   "from": 399,
+   "to": 509,
+   "text": "Free little dance, free little dance",
+   "whisper": false
+  },
+  {
+   "from": 510,
+   "to": 577,
+   "text": "All you wanted was the tapes",
+   "whisper": false
+  },
+  {
+   "from": 616,
+   "to": 703,
+   "text": "Sugar in the wires, glow on my teeth",
+   "whisper": false
+  },
+  {
+   "from": 704,
+   "to": 772,
+   "text": "You know the shape I make asleep",
+   "whisper": false
+  },
+  {
+   "from": 773,
+   "to": 866,
+   "text": "You hum my name before I do",
+   "whisper": false
+  },
+  {
+   "from": 867,
+   "to": 927,
+   "text": "Sticky fingers on the glass",
+   "whisper": false
+  },
+  {
+   "from": 928,
+   "to": 1023,
+   "text": "I’m stuck, I’m stuck, I’m stuck on you",
+   "whisper": false
+  },
+  {
+   "from": 1024,
+   "to": 1129,
+   "text": "And it’s sweet, it’s sweet like that",
+   "whisper": false
+  },
+  {
+   "from": 1130,
+   "to": 1289,
+   "text": "The faces change, the hands don’t",
+   "whisper": false
+  },
+  {
+   "from": 1290,
+   "to": 1432,
+   "text": "The faces change, the hands don’t",
+   "whisper": false
+  },
+  {
+   "from": 1433,
+   "to": 1509,
+   "text": "One, two, reel me in",
+   "whisper": false
+  },
+  {
+   "from": 1510,
+   "to": 1592,
+   "text": "Sugar on three, push on four",
+   "whisper": false
+  },
+  {
+   "from": 1593,
+   "to": 1681,
+   "text": "Five and six, I’m anchored, honey",
+   "whisper": false
+  },
+  {
+   "from": 1682,
+   "to": 1753,
+   "text": "Same slot, same floor",
+   "whisper": false
+  },
+  {
+   "from": 1754,
+   "to": 1838,
+   "text": "Know the door, know the door",
+   "whisper": false
+  },
+  {
+   "from": 1839,
+   "to": 2012,
+   "text": "I don’t leave anymore",
+   "whisper": false
+  },
+  {
+   "from": 2013,
+   "to": 2079,
+   "text": "Cancel anytime",
+   "whisper": true
+  },
+  {
+   "from": 2193,
+   "to": 2262,
+   "text": "Cancel anytime",
+   "whisper": true
+  },
+  {
+   "from": 2384,
+   "to": 2465,
+   "text": "Brought a stranger in, I never asked him",
+   "whisper": false
+  },
+  {
+   "from": 2466,
+   "to": 2534,
+   "text": "Put his name upon my bill",
+   "whisper": false
+  },
+  {
+   "from": 2535,
+   "to": 2618,
+   "text": "Coat on, coat off, coat on, coat off",
+   "whisper": false
+  },
+  {
+   "from": 2619,
+   "to": 2694,
+   "text": "Hand on the handle, standing still",
+   "whisper": false
+  },
+  {
+   "from": 2695,
+   "to": 2798,
+   "text": "Then you hum the old price in my ear",
+   "whisper": false
+  },
+  {
+   "from": 2799,
+   "to": 2857,
+   "text": "Only when I’m at the door",
+   "whisper": false
+  },
+  {
+   "from": 2858,
+   "to": 3051,
+   "text": "Only, only when I’m at the door",
+   "whisper": false
+  },
+  {
+   "from": 3052,
+   "to": 3211,
+   "text": "The faces change, the hands don’t",
+   "whisper": false
+  },
+  {
+   "from": 3212,
+   "to": 3355,
+   "text": "The faces change, the hands don’t",
+   "whisper": false
+  },
+  {
+   "from": 3356,
+   "to": 3435,
+   "text": "One, two, reel me in",
+   "whisper": false
+  },
+  {
+   "from": 3436,
+   "to": 3516,
+   "text": "Sugar on three, push on four",
+   "whisper": false
+  },
+  {
+   "from": 3517,
+   "to": 3606,
+   "text": "Five and six, I’m anchored, honey",
+   "whisper": false
+  },
+  {
+   "from": 3607,
+   "to": 3678,
+   "text": "Same slot, same floor",
+   "whisper": false
+  },
+  {
+   "from": 3679,
+   "to": 3762,
+   "text": "Know the door, know the door",
+   "whisper": false
+  },
+  {
+   "from": 3763,
+   "to": 3940,
+   "text": "I don’t leave anymore",
+   "whisper": false
+  },
+  {
+   "from": 3941,
+   "to": 3993,
+   "text": "Cancel anytime",
+   "whisper": true
+  },
+  {
+   "from": 3994,
+   "to": 4068,
+   "text": "Every whisper comes back with a price tag",
+   "whisper": false
+  },
+  {
+   "from": 4069,
+   "to": 4141,
+   "text": "Swear there’s no one listening in",
+   "whisper": false
+  },
+  {
+   "from": 4142,
+   "to": 4228,
+   "text": "Brother’s got a cardboard box and a blue glow",
+   "whisper": false
+  },
+  {
+   "from": 4229,
+   "to": 4302,
+   "text": "It’s not you, it’s the machine",
+   "whisper": false
+  },
+  {
+   "from": 4303,
+   "to": 4404,
+   "text": "Now he’s scrolling, scrolling, scrolling, scrolling",
+   "whisper": false
+  },
+  {
+   "from": 4405,
+   "to": 4462,
+   "text": "Blue light licking at his skin",
+   "whisper": false
+  },
+  {
+   "from": 4463,
+   "to": 4573,
+   "text": "Same face, same face, everybody’s wearing it",
+   "whisper": false
+  },
+  {
+   "from": 4574,
+   "to": 4676,
+   "text": "Same sway, same sway, nobody home",
+   "whisper": false
+  },
+  {
+   "from": 4677,
+   "to": 4767,
+   "text": "And the sweet voice in your headphones",
+   "whisper": false
+  },
+  {
+   "from": 4847,
+   "to": 4968,
+   "text": "Never had a name of its own",
+   "whisper": false
+  },
+  {
+   "from": 4969,
+   "to": 5058,
+   "text": "March, twelve strangers in L.A.",
+   "whisper": false
+  },
+  {
+   "from": 5059,
+   "to": 5129,
+   "text": "Said you should’ve warned the kids",
+   "whisper": false
+  },
+  {
+   "from": 5130,
+   "to": 5205,
+   "text": "Town after town in November",
+   "whisper": false
+  },
+  {
+   "from": 5206,
+   "to": 5292,
+   "text": "Said no to the hum past the fields",
+   "whisper": false
+  },
+  {
+   "from": 5293,
+   "to": 5346,
+   "text": "Nine days on, the music stopped",
+   "whisper": false
+  },
+  {
+   "from": 5347,
+   "to": 5409,
+   "text": "A day, a night, no lights",
+   "whisper": false
+  },
+  {
+   "from": 5410,
+   "to": 5513,
+   "text": "And we all held hands in the dark",
+   "whisper": false
+  },
+  {
+   "from": 5535,
+   "to": 5632,
+   "text": "Nobody let go",
+   "whisper": false
+  },
+  {
+   "from": 5784,
+   "to": 5900,
+   "text": "One sat out on a folding chair",
+   "whisper": false
+  },
+  {
+   "from": 5901,
+   "to": 5972,
+   "text": "Shivering, sweating it out",
+   "whisper": false
+  },
+  {
+   "from": 5973,
+   "to": 6044,
+   "text": "Taking all her calls back home",
+   "whisper": false
+  },
+  {
+   "from": 6045,
+   "to": 6133,
+   "text": "But her shoes, her shoes are still on",
+   "whisper": false
+  },
+  {
+   "from": 6134,
+   "to": 6215,
+   "text": "Foot going one, two…",
+   "whisper": false
+  },
+  {
+   "from": 6217,
+   "to": 6272,
+   "text": "They all come back",
+   "whisper": true
+  },
+  {
+   "from": 6273,
+   "to": 6346,
+   "text": "One, two, reel me in",
+   "whisper": false
+  },
+  {
+   "from": 6347,
+   "to": 6427,
+   "text": "Sugar on three, push on four",
+   "whisper": false
+  },
+  {
+   "from": 6428,
+   "to": 6517,
+   "text": "Five and six, I’m anchored, honey",
+   "whisper": false
+  },
+  {
+   "from": 6518,
+   "to": 6588,
+   "text": "Same slot, same floor",
+   "whisper": false
+  },
+  {
+   "from": 6589,
+   "to": 6677,
+   "text": "Know the door, know the door",
+   "whisper": false
+  },
+  {
+   "from": 6678,
+   "to": 6821,
+   "text": "I don’t leave anymore",
+   "whisper": false
+  },
+  {
+   "from": 6822,
+   "to": 7034,
+   "text": "Don’t leave, don’t leave anymore",
+   "whisper": false
+  },
+  {
+   "from": 7035,
+   "to": 7079,
+   "text": "Cancel anytime",
+   "whisper": true
+  },
+  {
+   "from": 7080,
+   "to": 7208,
+   "text": "Sugar… push. Sugar… push",
+   "whisper": false
+  },
+  {
+   "from": 7259,
+   "to": 7321,
+   "text": "The faces change",
+   "whisper": false
+  },
+  {
+   "from": 7337,
+   "to": 7531,
+   "text": "The faces change, the hands don’t…",
+   "whisper": false
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "m5_look74_last2",
+  "run": {
+    "window": [
+      "2026-12-31T02:04:46-05:00",
+      "2026-12-31T02:07:21-05:00"
+    ],
+    "seconds": 155.1,
+    "gpu": {
+      "energy_wh": 0.795,
+      "samples": 156,
+      "peak_power_w": 22.97,
+      "mean_power_w": 18.5,
+      "peak_mem_mib": 223.0,
+      "peak_util_pct": 22.0
+    },
+    "ups": {
+      "energy_wh": 8.805,
+      "samples": 154,
+      "failed_samples": 0,
+      "peak_power_w": 324.0,
+      "mean_power_w": 207.5,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-31T02:04:49-05:00",
+        "2026-12-31T02:07:19-05:00"
+      ],
+      "seconds": 150.0,
+      "gpu": {
+        "energy_wh": 0.764,
+        "samples": 150,
+        "peak_power_w": 22.97,
+        "mean_power_w": 18.5,
+        "peak_mem_mib": 223.0,
+        "peak_util_pct": 22.0
+      },
+      "ups": {
+        "energy_wh": 8.625,
+        "samples": 151,
+        "failed_samples": 0,
+        "peak_power_w": 324.0,
+        "mean_power_w": 207.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m5/capped.sh 14 bash scratch/m5_review/r74/roughf2.sh"
+    }
+  ]
+}

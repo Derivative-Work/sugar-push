@@ -1,7 +1,7 @@
 {
  "_doc": "Inputs for scripts/timing_map.py that the transcripts can't give. Times in song time (s) on the draft's timeline (audio/track/sugar-push-draft.wav; the stems are on it too, production log 2). Timing is frozen (human interventions 4): the repaints and the re-recorded instructor (human interventions 7) replace audio in place, so rerun scripts/m2.sh when they arrive and check that nothing moved.",
  "master": "audio/track/sugar-push-draft.wav",
- "review_audio": "audio/postfilter/sugar-push-master-2026-12-29-deslopped.wav",
+ "review_audio": "audio/postfilter/sugar-push-master-2026-12-31-deslopped.wav",
  "_review_audio_why": "The draft post-filtered at full strength (decisions 7; production log 7): 0-sample lag to the draft. The final master gets the same pass at M8.",
  "stems": {
   "lead": "audio/stems/0 Lead Vocals.aif",

@@ -1945,3 +1945,20 @@ See about generating frames or video for it to animate against -- it seems to be
 - **What** (verbatim): "Audits are in -- see ~/Downloads/sugar-push-*-audit.md"
 - **Done by the agent:** saved verbatim in `log/audits/`, each finding checked, the accepted ones fixed, cut E made: decisions 280, production log 266.
 - **Still open** (the human's to decide; the list went to them with cut E): every finding the agent rejected; the lyric changes, which need a new Suno take or an edit; the mix notes; the brief's rows F1, F9 and F10; whether the changed lines get another audit.
+
+## 164. 2026-12-31 — Word on the audit's findings; a new master; burned captions; the phone's sound; an upscaling test
+
+- **Shown:** `rough_e.mp4`, and the seven groups of findings the agent had rejected or left open (163, decisions 280).
+- **What** (verbatim, the list answering the agent's numbered points):
+  "1. REC mark is necessary to anchor "All you wanted was the *tapes*" / 2. Leave the fader as-is / 3. Where could it go? / 4. Yes, let's move it / 5. Lyrics are not changing / 6. I added that instructor line intentionally for situational authenticity. The last "cancel anytime" being faint was not intentional (it came that way from the take). I'm inclined not to fix it -- it seems to establish the lead as an unreliable narrator. / 7. The other points are fine as-is."
+  "Yes, you can delete the replaced tries."
+  "Other notes: * I separately noticed that the instructor was too distant. There's a new master in ~/Downloads/ with that fixed. * ZABA as a whole is notorious for near-unintelligible lyrics, and this song inherits that. This one seems to need burned captions as well. * For the attributions: the phone vibration sound is from Pixabay https://pixabay.com/sound-effects/technology-cell-phone-vibrate-high-quality-34034/ * Separately, try out upscaling on the riskiest parts to upscale and give me a time estimate for doing so on the whole video"
+- **(3)** is ChatGPT's wish for one whole sugar push from the side; **(4)** the Forrester line.
+- **Done by the agent:** decisions 281, production log 267. Deleted with this approval: everything in `renders/m5/look/old`, `look69/old`, `look70/old` and `look71/old` (14,458 files, 12 GB freed), except one frame that a script of S11.3 still reads, now `renders/m5/look68/keep/S11.3_6463_whole.png`. The approval is used up.
+- **Still open:** where the whole sugar push goes (proposed); the brief's rows F1, F9 and F10 (asked with 163, not answered); the last "Rotate." in the new master (unchanged, see production log 267).
+
+## 165. 2026-12-31 — No upscaling
+
+- **Shown:** the first test's frames (S8.3 at 4K beside ours).
+- **What** (verbatim, while the agent worked): "Yeah no, let's skip the upscaling here. It's adding digital sharpening artifacts rather than actually sharpening the image."
+- **Done by the agent:** the other test shots were never run; the video stays at 1920 x 1080. Decisions 282.
