@@ -50462,3 +50462,9 @@ S10.3, frames 5966-6046. In `renders/m5/look/final/S10.3`; the one before is in 
 - **What needs the backup afterwards:** editing the film again (its frames), and the look's shots with their clothes as rendered.
 - **Slip:** for about 25 seconds two of these runs overlapped, so three Blenders ran at once against the rule of two; the lowest free memory was 23.3 GB.
 - **Power:** seven runs, `log/render_logs/m8_keeptest_*`; the longest: 777 s, GPU 4.588 Wh, UPS 63.164 Wh.
+
+## 274. 2026-12-31 — M8: the test's log pushed, and the series' reference copy of this project brought up to date (human interventions 174)
+
+- **Pushed:** production log 273 with its scripts and power logs, and this entry.
+- **The reference copy:** the series' private handbook keeps the text of every project's git HEAD for later projects to read. This project's was from December 14; it is replaced by the text of this commit, by the rules of the handbook's own script, for this project alone (the script run whole would drop projects that are no longer on this machine from its index).
+- Nothing is deleted.

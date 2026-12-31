@@ -2014,3 +2014,10 @@ See about generating frames or video for it to animate against -- it seems to be
 - **What** (verbatim): "Now that the video is uploaded and I've backed up this entire directory off this box, what can be safely deleted? I'd primarily like to preserve what future projects might need to reference from here"; "What are the helper files, and are they regenerable"; "Yes put the settings and scripts in the public repository, then run the replay test"
 - **Done by the agent:** production log 272 (the files) and 273 (the test).
 - **Still open:** the final list of what goes. Nothing is deleted yet.
+
+## 174. 2026-12-31 — The reference copy and the log first, before anything is deleted
+
+- **Shown:** the final list of what would go (389 GB) and stay (13.9 GB), and the replay test's result.
+- **What** (verbatim): "update the meta copy and push the log entry first"
+- **Done by the agent:** production log 274.
+- **Still open:** the deletion.
