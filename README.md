@@ -1,10 +1,12 @@
 # Sugar Push
 
-**AI-generated. The film is finished but for the human's last looks, and not published yet.** A breakup song the singer can't walk out of, set on a West Coast Swing floor that ages from 2015 to 2026 and melts as it goes. The dance's own mechanics carry the argument: the slot (the fixed line the couple dances along) is lock-in, the sugar push is the chorus, "Rotate!" is switching between the same few partners, and the generated-video artifacts (drifting faces, fused hands, cloned crowds) grow with a year counter as public opinion of Big Tech falls. Psychedelic indie pop with alt-R&B soul, 4:41 with the credits.
+**Watch:** [the video](https://youtu.be/eK-1lZz8pKM) · [the release](https://github.com/Derivative-Work/sugar-push/releases/tag/v1.0) (the files, the audio and every generated take)
+
+**AI-generated.** A breakup song the singer can't walk out of, set on a West Coast Swing floor that ages from 2015 to 2026 and melts as it goes. The dance's own mechanics carry the argument: the slot (the fixed line the couple dances along) is lock-in, the sugar push is the chorus, "Rotate!" is switching between the same few partners, and the generated-video artifacts (drifting faces, fused hands, cloned crowds) grow with a year counter as public opinion of Big Tech falls. Psychedelic indie pop with alt-R&B soul, 4:41 with the credits.
 
 **Conflict of interest:** Claude, made by Anthropic, wrote the lyrics, checked the facts and produced the video, and Anthropic is one of the AI companies this public mood is about; the video says so on screen (Partner 5, and the last card). Anthropic has promised Microsoft, Google and Amazon more than $270 billion for computing, and all three own shares in it. Its Microsoft 365 connector failed many requests in the November 2026 outage that the breakdown cites. OpenAI and Meta, both in the song, made tools used here (Codex, SAM 3.1). The creator worked on Outlook and Word at Microsoft from 2014 to 2017. ChatGPT, Gemini and Copilot reviewed an earlier cut ([`log/audits/`](log/audits/)); what Claude didn't take from them went to the human.
 
-This repository is the production record. Claude Code produces the video; a human approves each milestone, picks the takes, supplies what the agent can't reach (Suno, Logic Pro, the instructor's voice, the audits in other labs' apps), and judges the dancing, since the human dances West Coast Swing and the agent doesn't. Every human action is in the human's words in [`log/human_interventions.md`](log/human_interventions.md) (170 so far; about half are on the dance or the hands).
+This repository is the production record. Claude Code produces the video; a human approves each milestone, picks the takes, supplies what the agent can't reach (Suno, Logic Pro, the instructor's voice, the audits in other labs' apps), and judges the dancing, since the human dances West Coast Swing and the agent doesn't. Every human action is in the human's words in [`log/human_interventions.md`](log/human_interventions.md) (171 so far; about half are on the dance or the hands).
 
 **The logs and decisions are written by the agent and are a record of the work, not a statement of fact about any company or person.**
 
@@ -14,7 +16,7 @@ This repository is the production record. Claude Code produces the video; a huma
 
 - **Done:** the whole film at 1080p with its photographed look, the drawn bridge, captions burned in, the final sound, the sources, and three other labs' reviews.
 - **Approved by the human** (December 31, 2026): the cut, the facts, the licence, the title, the thumbnail and three Shorts ([`METADATA.md`](METADATA.md)).
-- **Before release:** certified results of the November 3 measures, if they are out ([`docs/sources.md`](docs/sources.md), F10).
+- **Still open in the facts:** certified results of the November 3 measures ([`docs/sources.md`](docs/sources.md), F10); both appeals in the Los Angeles case (F9). Both last looked up on December 31, 2026.
 
 ## How the dance was made
 

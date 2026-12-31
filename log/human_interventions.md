@@ -1993,3 +1993,9 @@ See about generating frames or video for it to animate against -- it seems to be
 - **What** (verbatim): "yes, push and prepare the release"
 - **Done by the agent:** production log 270.
 - **Still open:** the upload to YouTube, making the repository public and publishing the release: the human's.
+
+## 171. 2026-12-31 — The video's address
+
+- **What** (verbatim, while the release's files were uploading): "it's still uploading, but the URL is https://youtu.be/eK-1lZz8pKM"
+- **Done by the agent:** the address in `README.md`, `docs/release_notes.md`, the draft release and the Shorts' descriptions (`METADATA.md`); production log 270.
+- **Still open:** making the video and the repository public, publishing the draft release, then the Shorts.

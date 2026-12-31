@@ -37,7 +37,7 @@ SHORTS = {
               "France's government plans to have its departments off Teams and Zoom by 2027 (Euronews, January 2026). Forrester expected no European enterprise to leave US cloud providers entirely in 2026. The bridge was drawn by GPT-6.3 Astra (OpenAI) in Codex."),
 }
 FOOT = f"""AI-generated. Words by Claude (Anthropic), one of the companies the song is about; music by Suno. Every source, and who has a stake: {REPO}/blob/main/docs/sources.md
-The full video: <main video link>
+The full video: https://youtu.be/eK-1lZz8pKM
 
 #Shorts #WestCoastSwing #AIgenerated"""
 
@@ -85,7 +85,9 @@ YouTube metadata for the video and its Shorts, ready to paste at the upload. Wri
 - [x] **Title, thumbnail and Shorts** picked by the human (same).
 - [x] **Licence** confirmed by the human (decisions 2 and 284): MIT for the code, CC BY-NC-SA 4.0 for our part of the video.
 - [ ] **Make the repository public** at the same moment as the video: the opening card, the end card and the description link to it. Checked on December 31, 2026 for private photos, keys and addresses, the history included (production log 269).
-- [ ] **After the upload:** the video's link into the Shorts' descriptions (`<main video link>`) and the README. The Shorts go up after the video is public.
+- [x] **The video's address,** https://youtu.be/eK-1lZz8pKM, is in the Shorts' descriptions, the README and the release's text.
+- [ ] **Publish the draft release** v1.0 on GitHub when the repository is public.
+- [ ] **The Shorts** go up after the video is public.
 
 ---
 

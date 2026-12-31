@@ -8,7 +8,9 @@ YouTube metadata for the video and its Shorts, ready to paste at the upload. Wri
 - [x] **Title, thumbnail and Shorts** picked by the human (same).
 - [x] **Licence** confirmed by the human (decisions 2 and 284): MIT for the code, CC BY-NC-SA 4.0 for our part of the video.
 - [ ] **Make the repository public** at the same moment as the video: the opening card, the end card and the description link to it. Checked on December 31, 2026 for private photos, keys and addresses, the history included (production log 269).
-- [ ] **After the upload:** the video's link into the Shorts' descriptions (`<main video link>`) and the README. The Shorts go up after the video is public.
+- [x] **The video's address,** https://youtu.be/eK-1lZz8pKM, is in the Shorts' descriptions, the README and the release's text.
+- [ ] **Publish the draft release** v1.0 on GitHub when the repository is public.
+- [ ] **The Shorts** go up after the video is public.
 
 ---
 
@@ -151,7 +153,7 @@ Title: `The Sugar Push, Counted Out | Sugar Push` (40 characters)
 The dance is an original simulation, corrected by a West Coast Swing dancer over many rounds; no dancer was filmed or tracked for it.
 
 AI-generated. Words by Claude (Anthropic), one of the companies the song is about; music by Suno. Every source, and who has a stake: https://github.com/Derivative-Work/sugar-push/blob/main/docs/sources.md
-The full video: <main video link>
+The full video: https://youtu.be/eK-1lZz8pKM
 
 #Shorts #WestCoastSwing #AIgenerated
 ```
@@ -170,7 +172,7 @@ Title: `Only When I'm at the Door | Sugar Push` (38 characters)
 In January 2025 Microsoft added Copilot to its consumer Microsoft 365 plans and raised their US price by $3 a month. Existing subscribers could keep a plan without it at the old price for a limited time; Microsoft's page led there through "Cancel subscription". The window in the video is invented.
 
 AI-generated. Words by Claude (Anthropic), one of the companies the song is about; music by Suno. Every source, and who has a stake: https://github.com/Derivative-Work/sugar-push/blob/main/docs/sources.md
-The full video: <main video link>
+The full video: https://youtu.be/eK-1lZz8pKM
 
 #Shorts #WestCoastSwing #AIgenerated
 ```
@@ -189,7 +191,7 @@ Title: `Nobody Let Go | Sugar Push` (26 characters)
 A Los Angeles jury, 10-2, found Meta and YouTube negligent in one plaintiff's case (March 2026); both have appealed, and Google says YouTube is "not a social media site" (AP). Voters favored limiting data centers in all but one local measure on November 3 (Ballotpedia, unofficial results). Microsoft 365's email outage lasted 23 h 50 min by Microsoft's report; no mail was lost.
 
 AI-generated. Words by Claude (Anthropic), one of the companies the song is about; music by Suno. Every source, and who has a stake: https://github.com/Derivative-Work/sugar-push/blob/main/docs/sources.md
-The full video: <main video link>
+The full video: https://youtu.be/eK-1lZz8pKM
 
 #Shorts #WestCoastSwing #AIgenerated
 ```

@@ -1,11 +1,11 @@
-<!-- Not released yet. Before the release: the video's address after the upload. Files made by scratch/m5_review/r76/package.sh (copy in blender/shotfix/look/r76/). -->
+<!-- The text of the GitHub release v1.0. Its files are made by scratch/m5_review/r76/package.sh (copy in blender/shotfix/look/r76/). -->
 A breakup song the singer can't walk out of, set on a West Coast Swing floor that ages from 2015 to 2026 and melts as it goes. The slot, the fixed line a couple dances along, is lock-in; the sugar push, which ends where it began, is the chorus; "Rotate!" is changing between the same few partners. As the year counter climbs and public opinion of Big Tech falls, the picture fails the way generated video fails: faces drift, crowds are copies, hands grow together.
 
 AI-generated. Every number, caption and fact-bearing lyric has its source's exact words in [docs/fact_check.md](https://github.com/Derivative-Work/sugar-push/blob/main/docs/fact_check.md), with longer notes and each company's side in [docs/sources.md](https://github.com/Derivative-Work/sugar-push/blob/main/docs/sources.md). Who has a stake: Claude, made by Anthropic, wrote the lyrics, checked the facts and produced the video through Claude Code, and Anthropic is one of the AI companies this public mood is about; it buys computing from Microsoft, Google and Amazon, and all three own shares in it. OpenAI and Meta, both in the song, made tools used here (Codex, SAM 3.1). The creator worked on Outlook and Word at Microsoft from 2014 to 2017.
 
 The dancing is a simulation, not footage or motion capture of anyone, corrected over some two dozen rounds by a human who dances: [how it was made](https://github.com/Derivative-Work/sugar-push#how-the-dance-was-made).
 
-**Watch:** (the address, after the upload)
+**Watch:** [the video](https://youtu.be/eK-1lZz8pKM)
 
 ## Files
 
