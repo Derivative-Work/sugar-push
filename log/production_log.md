@@ -50427,3 +50427,12 @@ S10.3, frames 5966-6046. In `renders/m5/look/final/S10.3`; the one before is in 
 
 **Power:**
 - `m8_final`: "Power, whole run: 405 s; GPU 2.085 Wh, mean 18.5 W, peak 22.59 W, peak 223.0 MiB; UPS 26.053 Wh, mean 231.3 W, peak 324.0 W, ONLINE"
+
+## 270. 2026-12-31 — M8: pushed, and the release prepared as a draft (human interventions 170)
+
+- **Push:** `git push origin main`, 194 commits (`8c16436..b840571`), a 66 MB pack. The repository was still private then.
+- **Draft release:** `gh release create v1.0 --draft --target main --title "Sugar Push v1.0"` with `docs/release_notes.md` less its first comment line. The first try failed with GitHub's HTTP 500 and left nothing behind; the second made one draft (id 505315506). Not published; GitHub makes the tag `v1.0` only when it is.
+- **Files:** `scratch/m5_review/r76/upload.sh` (copy in `blender/shotfix/look/r76/`): the 17 files of `renders/release/`. Up from 07:08 to 07:48. Checked with `verify.py`: all 17 there, each with the size and GitHub's own SHA-256 of our copy.
+- **The video's address** (https://youtu.be/eK-1lZz8pKM, human interventions 171) is in the README, the release's text and the Shorts' descriptions; pushed.
+- **The repository** was private at 07:26 and public at 07:48; the agent didn't change that.
+- **Left for the human:** publish the draft release (the README links to it), and the Shorts.
